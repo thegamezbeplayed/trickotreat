@@ -1,0 +1,103 @@
+{
+  "version": 1,
+  "trees": {
+    "Prep": {
+      "type": "Sequence",
+      "children": [
+        {
+          "type": "Leaf",
+          "name": "AcquireTarget"
+        },
+        {
+          "type": "Leaf",
+          "name": "CanSeeTarget"
+        },
+        {
+          "type": "Leaf",
+          "name": "ChangeState",
+          "params": {
+            "state": "STATE_AGGRO"
+          }
+        }
+      ]
+    },
+    "Start": {
+      "type": "Sequence",
+      "children": [
+        {
+          "type": "Leaf",
+          "name": "ResetStatus"
+        },
+        {
+          "type": "Leaf",
+          "name": "ReturnToOrigin"
+        },
+        {
+          "type": "Leaf",
+          "name": "StopMove"
+        },
+        {
+          "type": "Leaf",
+          "name": "ResetCooldown",
+          "params": {
+            "event": "EVENT_ATTACK_RATE"
+          }
+        },
+        {
+        "type": "Leaf",
+        "name": "ChangeState",
+        "params": {
+          "state": "STATE_PREP"
+        }
+        }
+      ]
+    },
+    "Lunge": {
+      "type": "Selector",
+      "children": [
+        {
+          "type": "Sequence",
+          "name": "CheckAggro",
+          "children": [
+            {
+              "type": "Leaf",
+              "name": "AcquireDestination"
+            },
+            {
+              "type": "Leaf",
+              "name": "CanAttackTarget"
+            },
+            {
+              "type": "Leaf",
+              "name": "LungeToDestination"
+            },
+            {
+              "type": "Leaf",
+              "name": "StopMove"
+            },
+            {
+              "type": "Leaf",
+              "name": "ChangeState",
+              "params": {
+                "state": "STATE_IDLE"
+              }
+            }
+          ]
+        },
+        {
+          "type": "Sequence",
+          "name": "putzaround",
+          "children": [
+            {
+              "type": "Leaf",
+              "name": "ChangeState",
+              "params": {
+                "state": "STATE_PREP"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
